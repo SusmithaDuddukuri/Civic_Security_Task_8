@@ -57,3 +57,19 @@
 .incidentTools input,.incidentTools select{font-size:12px}.incidentCard b{font-size:13px}.incidentCard small{font-size:10px}.incidentButtons button{font-size:11px}.status{font-size:10px}
 .modal label,.modal input,.modal select{font-size:12px}.modal h2{font-size:20px}.detailDrawer h2{font-size:21px}.detailDrawer p,.detailGrid p{font-size:12px}.detailGrid>div>span{font-size:10px}.affected h3,.assign h3{font-size:13px}.personRow b{font-size:12px}.personRow small{font-size:10px}
 @media(max-width:620px){.sitePlan{overflow:hidden}.sitePlan svg{width:100%;min-width:0}.mapStrong{font-size:11px}.mapSmall{font-size:9px}.buildingIdText{font-size:12px}.pageHead h1{font-size:24px}.pageHead p{font-size:12px}.nav button{font-size:12px}}
+
+/* Role-specific dashboard hierarchy */
+.dashWelcome{margin-bottom:14px;padding:18px 20px}
+.dashWelcome h2{margin:6px 0 5px;font-size:22px}
+.dashWelcome p{margin:0;color:var(--muted);font-size:12px;max-width:760px}
+.welcomeActions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.welcomeActions button{display:inline-flex;align-items:center;gap:7px}
+.adminNote{margin-top:14px}
+.adminControlGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.adminControlGrid button{display:flex;align-items:flex-start;gap:10px;text-align:left;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer}
+.adminControlGrid button:hover{border-color:var(--accent)}
+.adminControlGrid button svg{flex:0 0 auto;margin-top:2px}
+.adminControlGrid b,.adminControlGrid small{display:block}
+.adminControlGrid b{font-size:12px}
+.adminControlGrid small{margin-top:4px;color:var(--muted);font-size:10px;line-height:1.4}
+@media(max-width:760px){.adminControlGrid{grid-template-columns:1fr}.dashWelcome{padding:16px}.dashWelcome h2{font-size:19px}}
