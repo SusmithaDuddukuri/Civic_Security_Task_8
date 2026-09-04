@@ -1,39 +1,32 @@
-# Lifeline — Civic Safety Network
+# Lifeline — Maple Heights Apartment Safety Network
 
-Lifeline is a synthetic-data emergency coordination prototype for crowded public spaces. It combines live crowd state, incidents, dynamic safe routing, scenario simulation, response-team coordination, incident replay, and an operational domain engine.
+Lifeline is a civic-safety prototype for apartment communities. It coordinates multiple emergency types across apartment courts and gives each operational role a different dashboard and permission set.
 
-## Install
+## Dashboards
+- Emergency Manager — full coordination, simulation, routing, broadcasts, dispatch and resolution.
+- Security Supervisor — access, security incidents, routes, broadcasts and teams.
+- Maintenance Coordinator — utilities, lifts, fire systems, hazards and maintenance response.
+- Resident Desk — resident reports, welfare incidents and safety guidance.
+- Property Executive — read-only property risk, incidents and replay.
+
+## Incident coverage
+Fire, medical, gas leak, water leak, elevator entrapment, power outage, security, structural hazard, severe weather and child-safety incidents are supported. Every incident can be inspected, routed, resolved where permitted, and included in the response history.
+
+## Run
 ```bash
 npm install
-```
-
-## Run development server
-```bash
 npm run dev
 ```
 
-## Production build
+## Build
 ```bash
 npm run build
-npm run preview
 ```
 
-## Tests and coverage
+## Tests
 ```bash
 npm test
 npm run coverage
 ```
 
-## Project structure
-- `src/main.jsx` — interactive application shell and navigation.
-- `src/styles.css` — responsive visual system.
-- `src/engine/` — route, risk, forecast, prioritization logic.
-- `src/domain/` — production domain modules for civic-safety operations.
-- `src/domainRegistry.js` — registers operational modules used by the application.
-- `tests/` — automated engine tests.
-- `BLUEPRINT.md` — product and technical blueprint.
-
-All demo data is synthetic. The prototype does not contain credentials, API keys, or real-person information.
-
-## Repository history
-The repository includes feature branches merged with non-fast-forward merge commits so the project history documents crowd intelligence, evacuation routing, response coordination, and resilience simulation work.
+Demo PIN: `2468`. All demonstration data is synthetic.
