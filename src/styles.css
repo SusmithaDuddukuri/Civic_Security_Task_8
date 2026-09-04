@@ -114,3 +114,55 @@
   .aboutHelp>span{grid-column:auto;}
   .aboutContact>div{gap:10px;}
 }
+
+/* Final About page containment fix: keep every section in normal document flow. */
+.aboutGrid{
+  width:100%;
+  max-width:1440px;
+  margin:0 auto;
+  padding:0 25px 56px;
+  display:grid;
+  grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);
+  grid-template-areas:
+    "hero uses"
+    "help help"
+    "contact contact";
+  grid-auto-rows:auto;
+  align-items:start;
+  gap:20px;
+}
+.aboutGrid .aboutHero,
+.aboutGrid .aboutUses,
+.aboutGrid .aboutHelp,
+.aboutGrid .aboutContact{
+  min-width:0;
+  height:auto;
+  min-height:0;
+}
+.aboutGrid .aboutHero{grid-area:hero;}
+.aboutGrid .aboutUses{grid-area:uses;align-content:start;}
+.aboutGrid .aboutHelp{grid-area:help;}
+.aboutGrid .aboutContact{grid-area:contact;}
+.aboutGrid .panel{overflow:visible;}
+.aboutHero h2{max-width:720px;line-height:1.12;}
+.aboutHero p{max-width:720px;line-height:1.6;}
+.aboutUses>div{min-height:76px;}
+.aboutHelp{align-items:stretch;}
+.aboutHelp>div{min-width:0;}
+.aboutContact>div{min-width:0;}
+@media(max-width:900px){
+  .aboutGrid{
+    max-width:900px;
+    padding:0 20px 48px;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"hero" "uses" "help" "contact";
+    gap:16px;
+  }
+  .aboutGrid .aboutHelp{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:620px){
+  .aboutGrid{padding:0 12px 40px;gap:12px;}
+  .aboutGrid .panel{padding:16px;}
+  .aboutGrid .aboutHelp{grid-template-columns:minmax(0,1fr);}
+  .aboutUses>div{min-height:0;}
+}
