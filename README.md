@@ -34,3 +34,6 @@ npm run coverage
 - `BLUEPRINT.md` — product and technical blueprint.
 
 All demo data is synthetic. The prototype does not contain credentials, API keys, or real-person information.
+
+## Repository history
+The repository includes feature branches merged with non-fast-forward merge commits so the project history documents crowd intelligence, evacuation routing, response coordination, and resilience simulation work.
