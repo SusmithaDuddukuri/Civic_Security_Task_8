@@ -73,3 +73,44 @@
 .adminControlGrid b{font-size:12px}
 .adminControlGrid small{margin-top:4px;color:var(--muted);font-size:10px;line-height:1.4}
 @media(max-width:760px){.adminControlGrid{grid-template-columns:1fr}.dashWelcome{padding:16px}.dashWelcome h2{font-size:19px}}
+
+/* About page overlap fix: explicit card flow, flexible columns, and safe text wrapping. */
+.aboutGrid{
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(300px,.9fr);
+  grid-template-areas:
+    "hero uses"
+    "help help"
+    "contact contact";
+  gap:16px;
+  align-items:stretch;
+}
+.aboutGrid .aboutHero{grid-area:hero;min-width:0;min-height:0;height:100%;}
+.aboutGrid .aboutUses{grid-area:uses;min-width:0;height:100%;align-content:start;}
+.aboutGrid .aboutHelp{grid-area:help;min-width:0;grid-template-columns:repeat(4,minmax(0,1fr));}
+.aboutGrid .aboutContact{grid-area:contact;min-width:0;}
+.aboutGrid .panel{overflow:hidden;}
+.aboutGrid p,.aboutGrid b,.aboutGrid small,.aboutGrid span{overflow-wrap:anywhere;}
+.aboutUses>div,.aboutContact>div{min-width:0;}
+.aboutUses>div>span,.aboutContact>div>span{min-width:0;}
+.aboutUses small,.aboutContact small,.aboutHelp small{white-space:normal;}
+.aboutFacts{align-items:stretch;}
+.aboutFacts div{flex:0 1 110px;}
+@media(max-width:900px){
+  .aboutGrid{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"hero" "uses" "help" "contact";
+  }
+  .aboutGrid .aboutHelp{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:620px){
+  .aboutGrid{gap:12px;}
+  .aboutGrid .panel{padding:16px;}
+  .aboutHero h2{font-size:23px;line-height:1.15;}
+  .aboutHero p{font-size:12px;line-height:1.6;}
+  .aboutFacts{gap:8px;margin-top:18px;}
+  .aboutFacts div{min-width:0;flex:1 1 90px;padding:11px;}
+  .aboutGrid .aboutHelp{grid-template-columns:minmax(0,1fr);}
+  .aboutHelp>span{grid-column:auto;}
+  .aboutContact>div{gap:10px;}
+}
