@@ -40,3 +40,20 @@
 .detailDrawer .detailBody{overflow:auto}
 @media(max-width:620px){.overlay .detailDrawer{width:100%;max-height:calc(100vh - 20px)}}
 .aboutGrid{width:100%;min-width:0}.aboutGrid .panel{min-width:0}.aboutUses>div,.aboutContact>div{display:flex;align-items:flex-start;gap:12px}.aboutUses svg,.aboutContact svg{flex:0 0 auto;color:var(--accent);margin-top:2px}.aboutUses>div>span{min-width:0}.aboutUses b,.aboutUses small{display:block}.aboutUses small{margin-top:4px;color:var(--muted);line-height:1.5}.aboutContact>div{align-items:center}.aboutContact>div>span{flex:1}.aboutContact b,.aboutContact small{display:block}.aboutContact small{margin-top:4px;color:var(--muted)}
+
+/* Final map and typography correction */
+.sitePlan{width:100%;max-width:100%;overflow:hidden;background:var(--map-ground)}
+.sitePlan svg{width:100%;height:auto;min-width:0}
+.mapStrong{font-size:13px}.mapSmall{font-size:10px}.mapText{font-size:10px}.buildingIdText{font-size:13px}.gateShape text{font-size:11px}.northArrow{font-size:15px}
+.nav button{font-size:13px}.nav em{font-size:10px}.live{font-size:10px}.brand b{font-size:13px}.brand small{font-size:10px}
+.eyebrow{font-size:10px}.pageHead h1{font-size:28px}.pageHead p{font-size:13px}
+.primary,.secondary{font-size:12px;padding:10px 14px}.panelHead h2{font-size:16px}.panelHead p{font-size:11px}.textAction{font-size:11px}
+.stat small{font-size:10px}.stat strong{font-size:24px}.stat em{font-size:9px}
+.incidentRow b{font-size:12px}.incidentRow small{font-size:10px}.incidentRow em{font-size:9px}
+.quickPanel b{font-size:12px}.quickPanel small{font-size:10px}.emptyBlock,.empty{font-size:11px}
+.mapLegend{font-size:10px}.mapSide h2{font-size:21px}.mapSide>p{font-size:11px}.mapFacts span{font-size:10px}.mapFacts b{font-size:13px}.mapSide h3{font-size:12px}.miniIncident b{font-size:11px}.miniIncident small{font-size:10px}
+.aboutUses small,.aboutContact small{font-size:11px}.aboutUses b,.aboutContact b{font-size:13px}.aboutHelp small{font-size:11px}
+.teamCard b{font-size:12px}.teamCard small,.workload{font-size:10px}.assignmentFilters button{font-size:11px}.assignmentPanel>p{font-size:11px}.assignmentItem b{font-size:12px}.assignmentItem small{font-size:10px}.assignmentOwner{font-size:11px}
+.incidentTools input,.incidentTools select{font-size:12px}.incidentCard b{font-size:13px}.incidentCard small{font-size:10px}.incidentButtons button{font-size:11px}.status{font-size:10px}
+.modal label,.modal input,.modal select{font-size:12px}.modal h2{font-size:20px}.detailDrawer h2{font-size:21px}.detailDrawer p,.detailGrid p{font-size:12px}.detailGrid>div>span{font-size:10px}.affected h3,.assign h3{font-size:13px}.personRow b{font-size:12px}.personRow small{font-size:10px}
+@media(max-width:620px){.sitePlan{overflow:hidden}.sitePlan svg{width:100%;min-width:0}.mapStrong{font-size:11px}.mapSmall{font-size:9px}.buildingIdText{font-size:12px}.pageHead h1{font-size:24px}.pageHead p{font-size:12px}.nav button{font-size:12px}}

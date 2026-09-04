@@ -99,7 +99,7 @@ function ApartmentMap({selected,setSelected,incidents,onIncident,onCourtDetails}
  const court=apartments.find(a=>a.id===selected)||apartments[0];
  const courtIncidents=incidents.filter(i=>i.location.startsWith(court.name)&&i.status!=='Resolved');
  const incidentFor=id=>incidents.filter(i=>i.location.startsWith(apartments.find(a=>a.id===id)?.name||'')&&i.status!=='Resolved');
- const positions={A:{x:90,y:105,w:230,h:150},B:{x:350,y:105,w:230,h:150},C:{x:610,y:105,w:230,h:150},D:{x:220,y:365,w:230,h:150},E:{x:480,y:365,w:230,h:150}};
+ const positions={A:{x:55,y:105,w:190,h:145},B:{x:285,y:105,w:155,h:145},C:{x:525,y:105,w:190,h:145},D:{x:285,y:365,w:155,h:145},E:{x:525,y:365,w:190,h:145}};
  return <div className="mapLayout"><section className="panel mapPanel"><PanelHead title="Apartment map" subtitle="Site plan of Maple Heights. Select a building to inspect its incidents."/><div className="mapLegend"><span><i className="dot normal"/>Normal</span><span><i className="dot attention"/>Attention</span><span><i className="dot incident"/>Active incident</span></div><div className="sitePlan"><svg viewBox="0 0 930 620" role="img" aria-label="Map of Maple Heights apartment complex">
    <rect x="0" y="0" width="930" height="620" fill="var(--map-ground)"/>
    <path d="M0 62 H930 M0 560 H930" stroke="var(--map-road)" strokeWidth="54"/>
