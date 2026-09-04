@@ -1,32 +1,56 @@
-# Lifeline — Maple Heights Apartment Safety Network
+# Lifeline — Apartment Safety Desk
 
-Lifeline is a civic-safety prototype for apartment communities. It coordinates multiple emergency types across apartment courts and gives each operational role a different dashboard and permission set.
+Lifeline is a simple civic-safety prototype for Maple Heights Apartments. It helps building staff record different incidents, see the apartment location, identify people affected, and coordinate the appropriate response team.
 
-## Dashboards
-- Emergency Manager — full coordination, simulation, routing, broadcasts, dispatch and resolution.
-- Security Supervisor — access, security incidents, routes, broadcasts and teams.
-- Maintenance Coordinator — utilities, lifts, fire systems, hazards and maintenance response.
-- Resident Desk — resident reports, welfare incidents and safety guidance.
-- Property Executive — read-only property risk, incidents and replay.
+## Roles
 
-## Incident coverage
-Fire, medical, gas leak, water leak, elevator entrapment, power outage, security, structural hazard, severe weather and child-safety incidents are supported. Every incident can be inspected, routed, resolved where permitted, and included in the response history.
+- **Emergency Coordinator** — incident coordination, response assignment, resident updates, resolution and map access.
+- **Building Services** — utilities, lifts, fire systems, maintenance incidents and team assignment.
+- **Resident Desk** — resident reports, affected people and resident updates; no team assignment or incident closure.
+
+Each role has a separate dashboard and a limited set of navigation/actions.
+
+## Useful features
+
+- Apartment map with five clearly labeled courts.
+- Multiple incident types: fire, medical, gas leak, water leak, lift, power, security and weather.
+- Incident search and status/type filters.
+- Incident detail drawer showing people affected, their flat and immediate need.
+- Role-controlled response-team assignment.
+- Resident update recording for authorized roles.
+- Incident resolution for authorized roles.
+- Simple building-system status view.
+- Day/night appearance.
+- Top navigation with small click-open account and notification panels. Clicking elsewhere closes them.
+- Responsive mobile navigation.
 
 ## Run
+
 ```bash
 npm install
 npm run dev
 ```
 
-## Build
+Open the local Vite URL shown in the terminal.
+
+## Demo access
+
+PIN: `2468`
+
+Use any of the three demo desks. The data is synthetic and contains no real resident information.
+
+## Build and test
+
 ```bash
 npm run build
-```
-
-## Tests
-```bash
 npm test
 npm run coverage
 ```
 
-Demo PIN: `2468`. All demonstration data is synthetic.
+## Design direction
+
+The interface deliberately avoids a generic AI/chatbot look. Icons are from the human-designed Lucide icon set, and the product uses a restrained building-operations visual language with a clear apartment plan instead of abstract zones or decorative AI imagery.
+
+## License
+
+This repository is private/proprietary and is marked `UNLICENSED` in `package.json`.
