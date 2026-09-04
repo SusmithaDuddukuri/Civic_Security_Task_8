@@ -119,7 +119,34 @@ function ApartmentMap({selected,setSelected,incidents,onIncident,onCourtDetails}
    <text x="895" y="80" className="northArrow">N ↑</text>
  </svg></div></section><section className="panel mapSide"><span className="eyebrow">SELECTED COURT</span><h2>{court.name}</h2><p>{court.floors} floors · {court.units} · {court.occupied} residents currently recorded</p><div className="mapFacts"><div><span>Current status</span><b>{court.status}</b></div><div><span>Open issues</span><b>{courtIncidents.length}</b></div></div><h3>Current issues</h3>{courtIncidents.length?courtIncidents.map(i=><button className="miniIncident" key={i.id} onClick={()=>onIncident(i)}><span className={`typeIcon ${i.severity.toLowerCase()}`}><IncidentIcon type={i.type}/></span><span><b>#{i.id} · {i.type}</b><small>{i.title}</small><small>{i.assigned==='Unassigned'?'No team assigned':`Assigned to ${i.assigned}`}</small></span></button>):<Empty text="No open issues in this court."/>}<button className="secondary wide" onClick={()=>onCourtDetails(court)}><Info size={15}/> Court details</button></section></div>
 }
-function About(){return <section className="aboutGrid"><section className="panel aboutHero"><span className="eyebrow">WHY LIFELINE</span><h2>One clear place to manage apartment emergencies.</h2><p>Lifeline is built for Maple Heights Apartments so residents and building staff can quickly record an incident, locate it, see who is affected, and get the right response team involved.</p><div className="aboutFacts"><div><b>8</b><span>incident types</span></div><div><b>5</b><span>apartment courts</span></div><div><b>24/7</b><span>building readiness</span></div></div></section><section className="panel aboutUses"><span className="eyebrow">WHAT IT IS USED FOR</span><div><Shield/><span><b>Safety incidents</b><small>Fire, medical, gas, water, lift, power, security and weather reports.</small></span></div><div><MapPin/><span><b>Location awareness</b><small>Find the affected court, floor or building area on the site plan.</small></span></div><div><Users/><span><b>Response coordination</b><small>See which team is assigned and which active incidents are still unassigned.</small></span></div><div><UserCheck/><span><b>Resident support</b><small>Record affected residents so their needs are not missed during a response.</small></span></div></section><section className="panel aboutHelp"><span className="eyebrow">HOW IT HELPS</span><div><b>Report</b><small>Capture what happened, where it happened and who may be affected.</small></div><div><b>Locate</b><small>Open the apartment site plan and inspect the relevant court.</small></div><div><b>Assign</b><small>Check team workload and assign the right response team.</small></div><div><b>Follow through</b><small>Send resident updates and close the incident when work is complete.</small></div></section><section className="panel aboutContact"><span className="eyebrow">CONTACT</span><div><Phone/><span><b>Maple Heights Safety Desk</b><small>For building emergencies, contact the on-site safety desk or reception.</small></span><button className="secondary" onClick={()=>alert('Safety desk: Reception · Main Lobby')}>Contact desk</button></div></section></section>}
+function About(){
+ return <section className="aboutGrid">
+  <section className="panel aboutHero">
+   <span className="eyebrow">ABOUT LIFELINE</span>
+   <h2>A simple safety desk for Maple Heights Apartments.</h2>
+   <p>Lifeline brings apartment incident reporting, locations, affected residents and response teams into one clear workspace. It is designed to help building staff respond quickly without unnecessary complexity.</p>
+   <div className="aboutFacts"><div><b>8</b><span>incident types</span></div><div><b>5</b><span>apartment courts</span></div><div><b>24/7</b><span>building readiness</span></div></div>
+  </section>
+  <section className="panel aboutUses">
+   <span className="eyebrow">WHAT LIFELINE IS FOR</span>
+   <div><Shield size={20}/><span><b>Handle safety incidents</b><small>Record fire, medical, gas, water, lift, power, security and weather incidents.</small></span></div>
+   <div><MapPin size={20}/><span><b>Find the exact location</b><small>See the affected court, floor and building area on the apartment site plan.</small></span></div>
+   <div><Users size={20}/><span><b>Coordinate response teams</b><small>See available teams, current assignments and incidents still waiting for a team.</small></span></div>
+   <div><UserCheck size={20}/><span><b>Support affected residents</b><small>Record who is affected and what support may be needed during the incident.</small></span></div>
+  </section>
+  <section className="panel aboutHelp">
+   <span className="eyebrow">HOW IT IS USED</span>
+   <div><b>1. Report</b><small>Enter what happened, where it happened and any affected resident.</small></div>
+   <div><b>2. Locate</b><small>Open the apartment map and inspect the relevant court.</small></div>
+   <div><b>3. Assign</b><small>Check the assignment board and give the incident to the appropriate team.</small></div>
+   <div><b>4. Follow up</b><small>Resolve the incident after the response is complete and keep residents informed.</small></div>
+  </section>
+  <section className="panel aboutContact">
+   <span className="eyebrow">CONTACT</span>
+   <div><Phone size={20}/><span><b>Maple Heights Safety Desk</b><small>Main Lobby · Reception · Building safety desk</small></span><button type="button" className="secondary" onClick={()=>window.alert('Maple Heights Safety Desk\nMain Lobby · Reception')}>Contact desk</button></div>
+  </section>
+ </section>
+}
 function IncidentCenter({incidents,can,onOpen,onResolve,onAssign,onBroadcast,onRoute,onReport}){
  const [filter,setFilter]=useState('All'); const [type,setType]=useState('All'); const [query,setQuery]=useState('');
  const types=['All','Fire','Medical','Gas leak','Water leak','Lift','Power','Security','Weather'];

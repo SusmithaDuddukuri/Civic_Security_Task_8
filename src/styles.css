@@ -39,3 +39,4 @@
 .overlay .detailDrawer{width:min(720px,100%);height:auto;max-height:calc(100vh - 40px);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
 .detailDrawer .detailBody{overflow:auto}
 @media(max-width:620px){.overlay .detailDrawer{width:100%;max-height:calc(100vh - 20px)}}
+.aboutGrid{width:100%;min-width:0}.aboutGrid .panel{min-width:0}.aboutUses>div,.aboutContact>div{display:flex;align-items:flex-start;gap:12px}.aboutUses svg,.aboutContact svg{flex:0 0 auto;color:var(--accent);margin-top:2px}.aboutUses>div>span{min-width:0}.aboutUses b,.aboutUses small{display:block}.aboutUses small{margin-top:4px;color:var(--muted);line-height:1.5}.aboutContact>div{align-items:center}.aboutContact>div>span{flex:1}.aboutContact b,.aboutContact small{display:block}.aboutContact small{margin-top:4px;color:var(--muted)}
