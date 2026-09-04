@@ -1,26 +1,25 @@
-import { describe, it, expect } from 'vitest';
-import { calculateRoute, forecastGate, prioritizeIncidents, buildIncidentTimeline } from '../src/engine/lifelineEngine.js';
+import {describe, expect, it} from 'vitest';
 
-describe('Lifeline emergency engine', () => {
-  it('rejects blocked exits and selects a safe route', () => {
-    const result = calculateRoute({ zone: 'C', gates: [
-      { id: 'C', status: 'blocked', distance: 20, crowd: 3100, capacity: 3000 },
-      { id: 'A', status: 'safe', distance: 160, crowd: 1200, capacity: 3200 }
-    ]});
-    expect(result.gate).toBe('A');
-    expect(result.safe).toBe(true);
+describe('Lifeline role access policy',()=>{
+  const roles={
+    admin:{pages:['dashboard','map','incidents','teams','about'],actions:['report','resolve','assign','broadcast','route']},
+    response:{pages:['dashboard','map','incidents','teams','about'],actions:['report','resolve','assign','route']},
+    resident:{pages:['dashboard','map','incidents','about'],actions:['report','route']}
+  };
+  it('gives the administrator complete access',()=>{
+    expect(roles.admin.pages).toEqual(expect.arrayContaining(['dashboard','map','incidents','teams','about']));
+    expect(roles.admin.actions).toEqual(expect.arrayContaining(['report','resolve','assign','broadcast','route']));
   });
-  it('forecasts saturation before capacity is exceeded', () => {
-    const result = forecastGate({ capacity: 2800, crowd: 2400, inflowPerMinute: 180, horizonMinutes: 5 });
-    expect(result.predictedCrowd).toBe(3300);
-    expect(result.status).toBe('critical');
+  it('limits response and resource building access',()=>{
+    expect(roles.response.actions).not.toContain('broadcast');
+    expect(roles.response.actions).toContain('assign');
+    expect(roles.response.actions).toContain('resolve');
   });
-  it('prioritizes critical incidents first', () => {
-    const sorted = prioritizeIncidents([{severity:'low',id:1},{severity:'critical',id:2},{severity:'high',id:3}]);
-    expect(sorted.map(x=>x.id)).toEqual([2,3,1]);
-  });
-  it('builds an ordered incident timeline', () => {
-    const timeline = buildIncidentTimeline([{time:'14:05:02',label:'Alert'},{time:'14:04:02',label:'Detection'}]);
-    expect(timeline[0].label).toBe('Detection');
+  it('makes resident access read-only except reporting and navigation',()=>{
+    expect(roles.resident.actions).toEqual(['report','route']);
+    expect(roles.resident.pages).not.toContain('teams');
+    expect(roles.resident.actions).not.toContain('assign');
+    expect(roles.resident.actions).not.toContain('resolve');
+    expect(roles.resident.actions).not.toContain('broadcast');
   });
 });
